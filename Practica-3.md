@@ -57,3 +57,109 @@ las terminales activas disponibles en el sistema, listando los contenidos del di
     echo "Terminales disponibles:"
     ls /dev/pts
 }`
+
+* **Elija un usuario o ingrese el nombre de usuarios y muestre a que grupos
+pertenece:** Mostrar grupos usuario es una función que nos permite solicitar el nombre de
+un usuario y muestra los grupos a los que pertenece. Utilice el comando **id -nG** para listar
+los grupos si es que el usuario existe, de lo contrario, esta le informa que no se encuentra
+registrado.
+
+`mostrar_grupos_usuario() {
+    read -p "Ingrese el nombre del usuario: " usuario
+    if id "$usuario" &>/dev/null; then
+        echo "Grupos del usuario $usuario:"
+        id -nG "$usuario"
+    else
+        echo "Error: El usuario '$usuario' no existe."
+    fi
+}`
+
+* **Elija un grupo o ingrese el nombre de grupo y muestre los usuarios de ese
+grupo:** Lo que hace esta función es que solicita el nombre de un grupo y muestra los usuarios
+que le pertenecen a él. Se utiliza **getent group** para obtener la información de grupo y el
+comando **cut** para extraer los nombres de los usuarios y si el grupo no existe, se informa al
+usuario.
+
+`mostrar_usuarios_grupo() {
+    read -p "Ingrese el nombre del grupo: " grupo
+    if getent group "$grupo" &>/dev/null; then
+        echo "Usuarios en el grupo $grupo:"
+        getent group "$grupo" | cut -d: -f4
+    else
+        echo "Error: El grupo '$grupo' no existe."
+    fi
+}`
+
+* **Mostrar todo la información disponible respecto a un usuario:** Para mostrar la
+información del usuario, utilizamos comandos como: **id -nG** que nos muestra los grupos a los
+que pertenece, **who** para ver la terminal que se está utilizando actualmente, **ls -ld** para ver
+los permisos de mi directorio personal y **passwd -S** para ver el estado de mi contraseña. De
+lo contrario si el usuario no existe, nos mostrara un mensaje de error.
+
+`mostrar_informacion_usuario() {
+    read -p "Ingrese el nombre del usuario: " usuario
+    if id "$usuario" &>/dev/null; then
+        echo "Información del usuario $usuario:"
+        echo "Grupos: $(id -nG "$usuario")"
+        echo "Terminal: $(who | grep "$usuario" | awk '{print $2}' | uniq || echo "No hay terminal activa")"
+        echo "Permisos de inicio: $(ls -l /home/$usuario 2>/dev/null | grep -e "^d" -e "^-" || echo "Sin información disponible")"
+        echo "Contraseña configurada: $(sudo passwd -S "$usuario" | awk '{print $2}')"
+    else
+        echo "Error: El usuario '$usuario' no existe."
+    fi
+}`
+
+* **Función para mostrar el menú y mostrar las opciones seleccionadas:** Muestra el
+menú creado con toda la información de los usuarios, grupos, entre otros. Dependiendo de
+la opción o el número seleccionado se ejecuta la función determinada, si la opción no es la
+correcta, le pedirá que se repita de nuevo.
+
+`while true; do
+    echo "\nMenú Principal:"
+    echo "1. Listar los usuarios existentes en el sistema"
+    echo "2. Listar todos los grupos existen en el sistema"
+    echo "3. Listar las terminales disponibles en el sistema"
+    echo "4. Mostrar a qué grupos pertenece un usuario"
+    echo "5. Mostrar los usuarios de un grupo"
+    echo "6. Mostrar toda la información disponible respecto a un usuario"
+    echo "7. Salir"
+    read -p "Seleccione una opción: " opcion
+
+    case $opcion in
+        1)
+            listar_usuarios
+            ;;
+        2)
+            listar_grupos
+            ;;
+        3)
+            listar_terminales
+            ;;
+        4)
+            mostrar_grupos_usuario
+            ;;
+        5)
+            mostrar_usuarios_grupo
+            ;;
+        6)
+            mostrar_informacion_usuario
+            ;;
+        7)
+            echo "Saliendo..."
+            exit 0
+            ;;
+        *)
+            echo "Opción no válida. Por favor, intente de nuevo."
+            ;;
+    esac
+
+done
+`
+
+* Con el siguiente comando de **chmod** se le otorgarán permisos de ejecución al usuario.
+
+`chmod +x menu.sh`
+
+* Al ejecutar el siguiente comando, se abrirá nuestro menú.
+
+`./menu.sh`
