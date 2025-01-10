@@ -153,7 +153,8 @@ correcta, le pedirá que se repita de nuevo.
             ;;
     esac
 
-done`
+done
+`
 
 * Con el siguiente comando de **chmod** se le otorgarán permisos de ejecución al usuario.
 
