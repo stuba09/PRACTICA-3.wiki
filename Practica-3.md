@@ -34,6 +34,7 @@ manejar errores correctamente y mantener el c´odigo ordenado y comprensible.
 * Para crear un script en Bash, lo primero que debemos hacer es generar un archivo de texto y editarlo con nano, dándole el nombre menu.sh.
 * Listar los usuarios existentes en el sistema: Esta funci´on tiene como objetivo listar
 todos los usuarios que se encuentren registrados en el sistema.
+
 `listar_usuarios() {
     echo "Usuarios en el sistema:"
     cut -d: -f1 /etc/passwd
