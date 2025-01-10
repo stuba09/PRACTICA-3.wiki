@@ -48,3 +48,12 @@ los nombres de todos los grupos registrados en el sistema, extrayéndolos del ar
     echo "Grupos en el sistema:"
     cut -d: -f1 /etc/group
 }`
+
+* **Listar las terminales disponibles en el sistema:** La función listar terminales muestra
+las terminales activas disponibles en el sistema, listando los contenidos del directorio
+**/dev/pts** mediante el comando **ls**.
+
+`listar_terminales() {
+    echo "Terminales disponibles:"
+    ls /dev/pts
+}`
