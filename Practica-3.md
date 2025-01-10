@@ -30,7 +30,7 @@ manejar errores correctamente y mantener el c´odigo ordenado y comprensible.
 * Evaluar un correcto funcionamiento de scripts desarrollados en bash aplicando criterios de adaptabilidad a cambios futuros.
 
 # Desarrollo
-`# Función para validar si un usuario existe
+`
 function validar_usuario {
     if id "$1" &>/dev/null; then
         return 0 # Usuario existe
