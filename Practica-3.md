@@ -114,8 +114,7 @@ menú creado con toda la información de los usuarios, grupos, entre otros. Depe
 la opción o el número seleccionado se ejecuta la función determinada, si la opción no es la
 correcta, le pedirá que se repita de nuevo.
 
-` 
-while true; do
+` while true; do
 
     echo "\nMenú Principal:"
     echo "1. Listar los usuarios existentes en el sistema"
@@ -156,7 +155,6 @@ while true; do
     esac
 
 done
-
 `
 
 * Con el siguiente comando de **chmod** se le otorgarán permisos de ejecución al usuario.
