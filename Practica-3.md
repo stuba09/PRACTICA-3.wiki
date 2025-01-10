@@ -1,4 +1,5 @@
-``# PRACTICA-3
+# PRACTICA-3
+### Nombres: Steven Tuba y Francisco Sarmiento
 # Resumen 
 En esta práctica, se desarrolló un menú interactivo de sistema que permitió al usuario seleccionar diferentes opciones para procesar un archivo de datos utilizando comandos awk. El archivo en cuestión contenía registros con información variada, y el objetivo principal era identificar y mostrar únicamente los datos que no se repitieran, es decir, filtrar aquellos registros únicos.
 El menú de sistema fue diseñado para ofrecer al usuario varias opciones, como cargar el archivo, procesarlo y mostrar los resultados de la búsqueda. En particular, utilizamos el comando awk para analizar el contenido del archivo y aplicar filtros que permitieran encontrar las líneas con datos no repetidos.
