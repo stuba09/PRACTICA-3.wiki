@@ -1,4 +1,4 @@
-# PRACTICA-3
+``# PRACTICA-3
 # Resumen 
 — Este documento presenta las evidencias y resultados de la ejecuci´on de la pr´actica n´umero 3 en donde creamos
 un script en Bash con un men´u interactivo para gestionar y consultar informaci´on del sistema. El script permite listar
@@ -30,3 +30,13 @@ manejar errores correctamente y mantener el c´odigo ordenado y comprensible.
 * Evaluar un correcto funcionamiento de scripts desarrollados en bash aplicando criterios de adaptabilidad a cambios futuros.
 
 # Desarrollo
+`# Función para validar si un usuario existe
+function validar_usuario {
+    if id "$1" &>/dev/null; then
+        return 0 # Usuario existe
+    else
+        echo "Error: El usuario '$1' no existe."
+        return 1 # Usuario no existe
+    fi
+}
+`
