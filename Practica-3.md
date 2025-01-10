@@ -1,31 +1,24 @@
 ``# PRACTICA-3
 # Resumen 
-— Este documento presenta las evidencias y resultados de la ejecuci´on de la pr´actica n´umero 3 en donde creamos
-un script en Bash con un men´u interactivo para gestionar y consultar informaci´on del sistema. El script permite listar
-usuarios, grupos y terminales; consultar los grupos de un usuario o los usuarios de un grupo; y obtener informaci´on detallada
-sobre un usuario, como permisos, terminales y estado de la contrase˜na. Incluye validaciones para asegurar que los usuarios
-o grupos ingresados existan, mostrando mensajes de error si no es as´ı. El ejercicio ayud´o a reforzar conocimientos sobre
-Bash, manejo de datos del sistema y validaci´on de entradas, destacando la importancia del uso y el manejo de errores en
-herramientas interactivas.
+En esta práctica, se desarrolló un menú interactivo de sistema que permitió al usuario seleccionar diferentes opciones para procesar un archivo de datos utilizando comandos awk. El archivo en cuestión contenía registros con información variada, y el objetivo principal era identificar y mostrar únicamente los datos que no se repitieran, es decir, filtrar aquellos registros únicos.
+El menú de sistema fue diseñado para ofrecer al usuario varias opciones, como cargar el archivo, procesarlo y mostrar los resultados de la búsqueda. En particular, utilizamos el comando awk para analizar el contenido del archivo y aplicar filtros que permitieran encontrar las líneas con datos no repetidos.
+Para lograr esto, se empleó un script de AWK que procesaba cada línea del archivo, almacenaba las ocurrencias de cada registro y luego mostraba solo aquellos que aparecían una sola vez. Se hizo uso de funciones de AWK como count para realizar el conteo y de estructuras condicionales para filtrar los registros deseados.
+
 
 # Introducción
-En esta pr´actica, se cre´o un script en Bash dise˜nado para facilitar la gesti´on y consulta de
-informaci´on b´asica del sistema operativo mediante un men´u interactivo. El prop´osito principal fue
-reforzar habilidades en programaci´on de scripts y entender mejor c´omo se administran usuarios,
-grupos y terminales en un entorno Linux por medio del sistema operativo de CentOS 9.
-El script permite realizar tareas comunes, como listar los usuarios, grupos y terminales disponibles, adem´as de consultar detalles espec´ıficos de un usuario o un grupo, como permisos y
-asociaciones. Para garantizar un funcionamiento eficiente, se incluyeron validaciones que verifican
-si los datos ingresados, como nombres de usuarios o grupos, existen realmente. En caso de error,
-se muestran mensajes claros para orientar al usuario.
-Esta pr´actica no solo sirvi´o para aprender a usar comandos del sistema y estructuras b´asicas
-de Bash, sino tambi´en para desarrollar buenas pr´acticas, como crear interfaces f´aciles de usar,
-manejar errores correctamente y mantener el c´odigo ordenado y comprensible.
+En esta práctica, se creó un script en Bash diseñado para facilitar la gestión y consulta de
+información básica del sistema operativo mediante un menú interactivo. El propósito principal fue
+reforzar habilidades en programación de scripts y entender mejor cómo se administran usuarios,
+grupos y terminales en un entorno Linux por medio del sistema operativo de CentOS 9.[1]
+En este informe exploraremos el uso de AWK para crear y manejar scripts, que son secuencias de comandos que permiten automatizar tareas repetitivas o complejas de manera rápida y eficiente. A través de ejemplos prácticos, veremos cómo se pueden utilizar los scripts de AWK para tareas como filtrar información, realizar cálculos y generar informes personalizados a partir de grandes cantidades de datos.
+
+Además, profundizaremos en los conceptos básicos de AWK, cómo funciona y qué lo hace tan útil en entornos como Unix o Linux. El objetivo es comprender cómo AWK, con su potente capacidad de procesamiento de texto, puede ser una herramienta clave para simplificar y agilizar el manejo de datos, mejorando la eficiencia y productividad en tareas que, de otra forma, serían mucho más laboriosas.
 
 # Objetivos
 
 ## Objetivo general
 * Desarrollar script en bash dentro del entorno de Linux para la automatización de tareas de procesamiento de texto y extracción de información del sistema.
-## Objetivos Especificos
+## Objetivos Específicos
 * Automatizar la extracción y visualización de información de texto mediante scripts.
 * Evaluar un correcto funcionamiento de scripts desarrollados en bash aplicando criterios de adaptabilidad a cambios futuros.
 
@@ -96,7 +89,7 @@ que pertenece, **who** para ver la terminal que se está utilizando actualmente,
 los permisos de mi directorio personal y **passwd -S** para ver el estado de mi contraseña. De
 lo contrario si el usuario no existe, nos mostrara un mensaje de error.
 
-`mostrar_informacion_usuario() {
+`mostrar_información_usuario() {
     read -p "Ingrese el nombre del usuario: " usuario
     if id "$usuario" &>/dev/null; then
         echo "Información del usuario $usuario:"
@@ -124,7 +117,7 @@ correcta, le pedirá que se repita de nuevo.
     echo "5. Mostrar los usuarios de un grupo"
     echo "6. Mostrar toda la información disponible respecto a un usuario"
     echo "7. Salir"
-    read -p "Seleccione una opción: " opcion
+    read -p "Seleccione una opción: " opción
 
     case $opcion in
         1)
@@ -143,7 +136,7 @@ correcta, le pedirá que se repita de nuevo.
             mostrar_usuarios_grupo
             ;;
         6)
-            mostrar_informacion_usuario
+            mostrar_información_usuario
             ;;
         7)
             echo "Saliendo..."
@@ -164,3 +157,21 @@ done
 * Al ejecutar el siguiente comando, se abrirá nuestro menú.
 
 `./menu.sh `
+
+# Conclusión 
+En conclusión, esta práctica nos permitió reforzar nuestros conocimientos en la creación de
+scripts y mejorar nuestra habilidad para consultar información mediante un menú interactivo.
+Funciones como listar usuarios registrados, grupos existentes y terminales disponibles facilitan la
+obtención de información más detallada sobre usuarios y grupos.
+
+# Recomendaciones 
+* Cree este tipo de scripts para obtener información más detallada sobre usuarios o grupos, lo
+cual facilita la administración del sistema.
+* Aprender a crear scripts para acceder a información importante más rápido, mejorando la
+eficiencia en tareas de gestión y mantenimiento.
+* Seguir practicando la validación de entradas en los scripts para garantizar que siempre se
+manejen errores correctamente y se obtenga la información precisa.
+
+# Referencias 
+[1] Trescomatres, Crear menú en Bash Script, sep. de 2024. dirección: https://blog.trescomatres.
+com/2022/08/crear-menu-en-bash-script/. 
