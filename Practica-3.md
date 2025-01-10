@@ -32,10 +32,19 @@ manejar errores correctamente y mantener el c´odigo ordenado y comprensible.
 # Desarrollo
 **Generar script en bash**
 * Para crear un script en Bash, lo primero que debemos hacer es generar un archivo de texto y editarlo con nano, dándole el nombre menu.sh.
-* Listar los usuarios existentes en el sistema: Esta función tiene como objetivo listar
+* **Listar los usuarios existentes en el sistema:** Esta función tiene como objetivo listar
 todos los usuarios que se encuentren registrados en el sistema.
 
 `listar_usuarios() {
     echo "Usuarios en el sistema:"
     cut -d: -f1 /etc/passwd
 }`
+
+* **Listar todos los grupos existen en el sistema:** La función de listar grupos imprime
+los nombres de todos los grupos registrados en el sistema, extrayéndolos del archivo
+**/etc/group** con el comando **cut** que selecciona la primera columna delimitada por **:**.
+
+listar_grupos() {
+    echo "Grupos en el sistema:"
+    cut -d: -f1 /etc/group
+}
