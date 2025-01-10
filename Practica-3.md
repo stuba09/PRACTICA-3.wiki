@@ -114,7 +114,7 @@ menú creado con toda la información de los usuarios, grupos, entre otros. Depe
 la opción o el número seleccionado se ejecuta la función determinada, si la opción no es la
 correcta, le pedirá que se repita de nuevo.
 
-`while true; do
+` while true; do
     echo "\nMenú Principal:"
     echo "1. Listar los usuarios existentes en el sistema"
     echo "2. Listar todos los grupos existen en el sistema"
@@ -162,4 +162,4 @@ done
 
 * Al ejecutar el siguiente comando, se abrirá nuestro menú.
 
-`./menu.sh`
+`./menu.sh `
