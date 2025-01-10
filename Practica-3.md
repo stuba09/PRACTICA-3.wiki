@@ -44,7 +44,7 @@ todos los usuarios que se encuentren registrados en el sistema.
 los nombres de todos los grupos registrados en el sistema, extrayéndolos del archivo
 **/etc/group** con el comando **cut** que selecciona la primera columna delimitada por **:**.
 
-listar_grupos() {
+`listar_grupos() {
     echo "Grupos en el sistema:"
     cut -d: -f1 /etc/group
-}
+}`
