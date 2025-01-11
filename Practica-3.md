@@ -165,6 +165,17 @@ done
 
 `scp -P 2226 C:\Users\Francisco\Downloads\logs_01SO01-Oct24–Mar25_20241221-0944.csv sarmientoSSH@192.168.1.108:/home/sarmientoSSH/Documentos`
 
+
+
+**Realizar un filtrado con AWK**
+
+* Con el siguiente comando, podemos filtrar los datos requeridos, en este caso: "Nombre completo del usuario", "Nombre del evento" y "Dirección IP" desde donde se realizaron las acciones. En este comando podemos identificar los siguientes aspectos: **-F ','**, que nos ayuda a delimitar los campos con una coma; **{print $2, $6, $9}**, que imprime los campos que necesitamos: la columna 2 para el "Nombre completo del usuario", la columna 6 para el "Nombre del evento" y la columna 9 para la "Dirección IP"; **sort**, que ordena las líneas para preparar la entrada para el siguiente paso; y **uniq**, que elimina las líneas duplicadas.
+
+`awk -F ',' '{print $2, $6, $9}' logs_01SO01-Oct24–Mar25_20241221-0944.csv | sort | uniq`
+
+
+
+
 # Conclusión 
 En conclusión, esta práctica nos permitió reforzar nuestros conocimientos en la creación de
 scripts y mejorar nuestra habilidad para consultar información mediante un menú interactivo.
