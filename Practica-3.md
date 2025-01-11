@@ -29,28 +29,28 @@ Además, profundizaremos en los conceptos básicos de AWK, cómo funciona y qué
 * **Listar los usuarios existentes en el sistema:** Esta función tiene como objetivo listar
 todos los usuarios que se encuentren registrados en el sistema.
 
-`listar_usuarios() {
-    echo "Usuarios en el sistema:"
-    cut -d: -f1 /etc/passwd
-}`
+`listar_usuarios() {`
+    `echo "Usuarios en el sistema:"`
+    `cut -d: -f1 /etc/passwd`
+`}`
 
 * **Listar todos los grupos existen en el sistema:** La función de listar grupos imprime
 los nombres de todos los grupos registrados en el sistema, extrayéndolos del archivo
 **/etc/group** con el comando **cut** que selecciona la primera columna delimitada por **:**.
 
-`listar_grupos() {
-    echo "Grupos en el sistema:"
-    cut -d: -f1 /etc/group
-}`
+`listar_grupos() {`
+    `echo "Grupos en el sistema:"`
+    `cut -d: -f1 /etc/group`
+`}`
 
 * **Listar las terminales disponibles en el sistema:** La función listar terminales muestra
 las terminales activas disponibles en el sistema, listando los contenidos del directorio
 **/dev/pts** mediante el comando **ls**.
 
-`listar_terminales() {
-    echo "Terminales disponibles:"
-    ls /dev/pts
-}`
+`listar_terminales() {`
+    `echo "Terminales disponibles:"`
+    `ls /dev/pts`
+`}`
 
 * **Elija un usuario o ingrese el nombre de usuarios y muestre a que grupos
 pertenece:** Mostrar grupos usuario es una función que nos permite solicitar el nombre de
@@ -58,15 +58,15 @@ un usuario y muestra los grupos a los que pertenece. Utilice el comando **id -nG
 los grupos si es que el usuario existe, de lo contrario, esta le informa que no se encuentra
 registrado.
 
-`mostrar_grupos_usuario() {
-    read -p "Ingrese el nombre del usuario: " usuario
-    if id "$usuario" &>/dev/null; then
-        echo "Grupos del usuario $usuario:"
-        id -nG "$usuario"
-    else
-        echo "Error: El usuario '$usuario' no existe."
-    fi
-}`
+`mostrar_grupos_usuario() {`
+    `read -p "Ingrese el nombre del usuario: " usuario`
+    `if id "$usuario" &>/dev/null; then`
+        `echo "Grupos del usuario $usuario:"`
+        `id -nG "$usuario"`
+    `else`
+        `echo "Error: El usuario '$usuario' no existe."`
+    `fi`
+`}`
 
 * **Elija un grupo o ingrese el nombre de grupo y muestre los usuarios de ese
 grupo:** Lo que hace esta función es que solicita el nombre de un grupo y muestra los usuarios
@@ -74,15 +74,15 @@ que le pertenecen a él. Se utiliza **getent group** para obtener la informació
 comando **cut** para extraer los nombres de los usuarios y si el grupo no existe, se informa al
 usuario.
 
-`mostrar_usuarios_grupo() {
-    read -p "Ingrese el nombre del grupo: " grupo
-    if getent group "$grupo" &>/dev/null; then
-        echo "Usuarios en el grupo $grupo:"
-        getent group "$grupo" | cut -d: -f4
-    else
-        echo "Error: El grupo '$grupo' no existe."
-    fi
-}`
+`mostrar_usuarios_grupo() {`
+    `read -p "Ingrese el nombre del grupo: " grupo`
+    `if getent group "$grupo" &>/dev/null; then`
+        `echo "Usuarios en el grupo $grupo:"`
+        `getent group "$grupo" | cut -d: -f4`
+    `else`
+        `echo "Error: El grupo '$grupo' no existe."`
+    `fi`
+`}`
 
 * **Mostrar todo la información disponible respecto a un usuario:** Para mostrar la
 información del usuario, utilizamos comandos como: **id -nG** que nos muestra los grupos a los
