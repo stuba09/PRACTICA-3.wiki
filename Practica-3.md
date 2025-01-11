@@ -159,6 +159,12 @@ done
 
 `./menu.sh `
 
+
+**Subir archivo logs**
+* Para subir un archivo **.csv** desde el CMD de Windows utilizando **scp**, emplearemos el siguiente comando. Este comando permitirá transferir el archivo a través del **servidor SSH** y cargarlo en el directorio seleccionado, en este caso, en la carpeta "Documentos".
+
+`scp -P 2226 C:\Users\Francisco\Downloads\logs_01SO01-Oct24–Mar25_20241221-0944.csv sarmientoSSH@192.168.1.108:/home/sarmientoSSH/Documentos`
+
 # Conclusión 
 En conclusión, esta práctica nos permitió reforzar nuestros conocimientos en la creación de
 scripts y mejorar nuestra habilidad para consultar información mediante un menú interactivo.
