@@ -195,7 +195,7 @@ usuario=$(awk -F ',' '{print $2}' "$archivo" | sort | uniq | sed -n "${seleccion
 # Mostrar los "Nombre de evento" y la marca de tiempo para el usuario seleccionado
 echo -e "\nEventos para el usuario $usuario:"
 
-awk -F ',' -v usuario="$usuario" '$2 == usuario {print $1, $6}' "$archivo"`
+awk -F ',' -v usuario="$usuario" '$2 == usuario {print $1, $6}' "$archivo" `
 
 # Conclusión 
 En conclusión, esta práctica nos permitió reforzar nuestros conocimientos en la creación de
