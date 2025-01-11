@@ -90,18 +90,18 @@ que pertenece, **who** para ver la terminal que se está utilizando actualmente,
 los permisos de mi directorio personal y **passwd -S** para ver el estado de mi contraseña. De
 lo contrario si el usuario no existe, nos mostrara un mensaje de error.
 
-`mostrar_información_usuario() {
-    read -p "Ingrese el nombre del usuario: " usuario
-    if id "$usuario" &>/dev/null; then
-        echo "Información del usuario $usuario:"
-        echo "Grupos: $(id -nG "$usuario")"
-        echo "Terminal: $(who | grep "$usuario" | awk '{print $2}' | uniq || echo "No hay terminal activa")"
-        echo "Permisos de inicio: $(ls -l /home/$usuario 2>/dev/null | grep -e "^d" -e "^-" || echo "Sin información disponible")"
-        echo "Contraseña configurada: $(sudo passwd -S "$usuario" | awk '{print $2}')"
-    else
-        echo "Error: El usuario '$usuario' no existe."
-    fi
-}`
+`mostrar_información_usuario() {`
+    `read -p "Ingrese el nombre del usuario: " usuario`
+    `if id "$usuario" &>/dev/null; then`
+        `echo "Información del usuario $usuario:"`
+        `echo "Grupos: $(id -nG "$usuario")"`
+        `echo "Terminal: $(who | grep "$usuario" | awk '{print $2}' | uniq || echo "No hay terminal activa")"`
+        `echo "Permisos de inicio: $(ls -l /home/$usuario 2>/dev/null | grep -e "^d" -e "^-" || echo "Sin información disponible")"`
+        `echo "Contraseña configurada: $(sudo passwd -S "$usuario" | awk '{print $2}')"`
+    `else`
+        `echo "Error: El usuario '$usuario' no existe."`
+    `fi`
+`}`
 
 * **Función para mostrar el menú y mostrar las opciones seleccionadas:** Muestra el
 menú creado con toda la información de los usuarios, grupos, entre otros. Dependiendo de
