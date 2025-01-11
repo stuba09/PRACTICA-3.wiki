@@ -197,6 +197,41 @@ awk -F ',' '{print $2}' "$archivo" | sort | uniq | nl`
 
 `awk -F ',' -v usuario="$usuario" '$2 == usuario {print $1, $6}' "$archivo"`
 
+
+**Generar un archivo de salida separado por ¨;¨ con el nombre de archivo ¨usuario-fechaActual.csv¨**
+
+* El script obtiene la fecha actual en formato DD_MM_YYYY con fecha_actual=$(date +"%d_%m_%Y"), y luego crea el nombre del archivo de salida reemplazando los espacios en el nombre del usuario por guiones bajos y añadiendo la fecha con archivo_salida="${usuario// /_}-${fecha_actual}.csv". Luego, utiliza awk para filtrar las filas correspondientes al usuario seleccionado y guarda los resultados en el archivo en formato CSV separado por ;, mostrando la marca de tiempo y el nombre del evento. Finalmente, el script confirma que el archivo se ha generado correctamente. Por ejemplo, si seleccionas al usuario "JORGE FRANCISCO SARMIENTO MOLINA" y la fecha es 11_01_2025, el archivo generado será JORGE_FRANCISCO_SARMIENTO_MOLINA-11_01_2025.csv, conteniendo las columnas "Marca de tiempo" y "Nombre de evento" separadas por ;.
+
+`#!/bin/bash`
+
+1. Definir el archivo CSV de entrada
+`archivo="logs_01SO01-Oct24–Mar25_20241221-0944.csv"`
+
+2. Obtener la fecha actual en formato DD_MM_YYYY
+`fecha_actual=$(date +"%d_%m_%Y")`
+
+3. Mostrar un menú con los usuarios únicos
+`echo "Selecciona un nombre completo de usuario:"
+awk -F ',' '{print $2}' "$archivo" | sort | uniq | nl`
+
+4. Leer la selección del usuario
+`read -p "Ingresa el número del usuario: " seleccion`
+
+5. Obtener el nombre completo de usuario basado en la selección
+`usuario=$(awk -F ',' '{print $2}' "$archivo" | sort | uniq | sed -n "${seleccion}p")`
+
+6. Crear el nombre del archivo de salida con el formato solicitado
+`archivo_salida="${usuario// /_}-${fecha_actual}.csv"`
+
+7. Mostrar los "Nombre de evento" y la marca de tiempo para el usuario seleccionado
+`echo "Generando el archivo: $archivo_salida"`
+
+8. Extraer los eventos y marca de tiempo, y guardarlos en el archivo de salida, separado por ";"
+`awk -F ',' -v usuario="$usuario" '$2 == usuario {print $1 ";" $6}' "$archivo" > "$archivo_salida"`
+
+9. Confirmar que el archivo ha sido creado
+`echo "El archivo se ha generado exitosamente como $archivo_salida"`
+
 # Conclusión 
 En conclusión, esta práctica nos permitió reforzar nuestros conocimientos en la creación de
 scripts y mejorar nuestra habilidad para consultar información mediante un menú interactivo.
