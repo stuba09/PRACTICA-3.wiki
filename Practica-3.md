@@ -179,20 +179,20 @@ done
 
  `#!/bin/bash`
 
-- Definir el archivo CSV
+1. Definir el archivo CSV
 `archivo="logs_01SO01-Oct24–Mar25_20241221-0944.csv"`
 
-- Mostrar un menú con los usuarios únicos
+2. Mostrar un menú con los usuarios únicos
 `echo "Selecciona un nombre completo de usuario:"
 awk -F ',' '{print $2}' "$archivo" | sort | uniq | nl`
 
-- Leer la selección del usuario
+3. Leer la selección del usuario
 `read -p "Ingresa el número del usuario: " seleccion`
 
-- Obtener el nombre completo de usuario basado en la selección
+4. Obtener el nombre completo de usuario basado en la selección
 `usuario=$(awk -F ',' '{print $2}' "$archivo" | sort | uniq | sed -n "${seleccion}p")`
 
-- Mostrar los "Nombre de evento" y la marca de tiempo para el usuario seleccionado
+5. Mostrar los "Nombre de evento" y la marca de tiempo para el usuario seleccionado
 `echo -e "\nEventos para el usuario $usuario:"`
 
 `awk -F ',' -v usuario="$usuario" '$2 == usuario {print $1, $6}' "$archivo"`
