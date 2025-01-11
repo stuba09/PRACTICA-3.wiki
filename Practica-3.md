@@ -232,6 +232,13 @@ awk -F ',' '{print $2}' "$archivo" | sort | uniq | nl`
 9. Confirmar que el archivo ha sido creado
 `echo "El archivo se ha generado exitosamente como $archivo_salida"`
 
+
+**Enviar el archivo fuera del servidor y abrir en Windows**
+
+* Para transferir un archivo desde el servidor CentOS a un cliente Windows, primero descargamos e instalamos la aplicación WinSCP en el cliente Windows. Después de completar la instalación, abrimos WinSCP y configuramos la conexión al servidor CentOS. Ingresamos la dirección IP del servidor (por ejemplo, "192.168.1.108"), el puerto en el que se encuentra el servidor (por ejemplo, "2226"), el nombre de usuario de acceso al servidor (en este caso, "sarmientoSSH"), y la contraseña correspondiente. Al establecer la conexión, se nos presentará una interfaz con el escritorio del servidor y el cliente, donde podremos navegar por los directorios del servidor CentOS y del cliente Windows.
+
+En el panel del servidor, buscamos el directorio donde se encuentra el archivo .csv que queremos transferir y lo seleccionamos. En el panel del cliente Windows, seleccionamos el directorio de destino donde deseamos guardar el archivo. Luego, arrastramos y soltamos el archivo desde el servidor CentOS al directorio de Windows. Una vez completada la transferencia, abrimos el archivo en Windows para asegurarnos de que se haya transferido correctamente y que contenga la información esperada, como los datos generados por el script. Esto confirma que la transferencia del archivo fue exitosa y que la integridad de los datos se mantiene.
+
 # Conclusión 
 En conclusión, esta práctica nos permitió reforzar nuestros conocimientos en la creación de
 scripts y mejorar nuestra habilidad para consultar información mediante un menú interactivo.
