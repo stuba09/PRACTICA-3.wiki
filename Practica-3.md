@@ -173,8 +173,29 @@ done
 
 `awk -F ',' '{print $2, $6, $9}' logs_01SO01-Oct24–Mar25_20241221-0944.csv | sort | uniq`
 
+**Seleccione nombre completo de usuario**
 
+* Con la siguiente serie de comandos, creamos un script interactivo que muestra un menú con los nombres completos de los usuarios. Al seleccionar un número correspondiente a un usuario, el script muestra las opciones de "Nombre del evento" y "Marca de tiempo" (hora y fecha) asociadas a ese usuario. Este proceso se realiza utilizando comandos como **awk** para extraer los datos, **sort** para ordenar los usuarios, y **uniq** para eliminar duplicados, además de utilizar sed para seleccionar el usuario elegido y mostrar los eventos relacionados con la marca de tiempo.
 
+`#!/bin/bash
+
+# Definir el archivo CSV
+archivo="logs_01SO01-Oct24–Mar25_20241221-0944.csv"
+
+# Mostrar un menú con los usuarios únicos
+echo "Selecciona un nombre completo de usuario:"
+awk -F ',' '{print $2}' "$archivo" | sort | uniq | nl
+
+# Leer la selección del usuario
+read -p "Ingresa el número del usuario: " seleccion
+
+# Obtener el nombre completo de usuario basado en la selección
+usuario=$(awk -F ',' '{print $2}' "$archivo" | sort | uniq | sed -n "${seleccion}p")
+
+# Mostrar los "Nombre de evento" y la marca de tiempo para el usuario seleccionado
+echo -e "\nEventos para el usuario $usuario:"
+
+awk -F ',' -v usuario="$usuario" '$2 == usuario {print $1, $6}' "$archivo"`
 
 # Conclusión 
 En conclusión, esta práctica nos permitió reforzar nuestros conocimientos en la creación de
