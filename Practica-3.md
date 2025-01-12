@@ -1,19 +1,10 @@
 # PRACTICA-3
 ### Nombres: Steven Tuba y Francisco Sarmiento
 # Resumen 
-En esta práctica, se desarrolló un menú interactivo de sistema que permitió al usuario seleccionar diferentes opciones para procesar un archivo de datos utilizando comandos awk. El archivo en cuestión contenía registros con información variada, y el objetivo principal era identificar y mostrar únicamente los datos que no se repitieran, es decir, filtrar aquellos registros únicos.
-El menú de sistema fue diseñado para ofrecer al usuario varias opciones, como cargar el archivo, procesarlo y mostrar los resultados de la búsqueda. En particular, utilizamos el comando awk para analizar el contenido del archivo y aplicar filtros que permitieran encontrar las líneas con datos no repetidos.
-Para lograr esto, se empleó un script de AWK que procesaba cada línea del archivo, almacenaba las ocurrencias de cada registro y luego mostraba solo aquellos que aparecían una sola vez. Se hizo uso de funciones de AWK como count para realizar el conteo y de estructuras condicionales para filtrar los registros deseados.
-
+En esta práctica, se desarrolló un script en Bash llamado menu.sh para gestionar usuarios, grupos y terminales en un sistema Linux. El script incluye varias funciones: listar usuarios y grupos, mostrar las terminales activas, y consultar los grupos de un usuario o los usuarios de un grupo. También permite obtener información detallada sobre un usuario, como sus grupos, terminal activa, permisos y estado de la contraseña. Para facilitar la administración, se utilizó el comando scp para transferir archivos CSV desde un sistema Windows a un servidor CentOS. En el servidor, se aplicaron herramientas como AWK para filtrar y organizar datos de eventos y usuarios del archivo CSV, generando un nuevo archivo con la información seleccionada. Este archivo fue luego transferido al sistema Windows utilizando WinSCP, un cliente gráfico para la transferencia de archivos. La práctica permitió reforzar conceptos de administración de sistemas, filtrado de datos y transferencia de archivos.
 
 # Introducción
-En esta práctica, se creó un script en Bash diseñado para facilitar la gestión y consulta de
-información básica del sistema operativo mediante un menú interactivo. El propósito principal fue
-reforzar habilidades en programación de scripts y entender mejor cómo se administran usuarios,
-grupos y terminales en un entorno Linux por medio del sistema operativo de CentOS 9.[1]
-En este informe exploraremos el uso de AWK para crear y manejar scripts, que son secuencias de comandos que permiten automatizar tareas repetitivas o complejas de manera rápida y eficiente. A través de ejemplos prácticos, veremos cómo se pueden utilizar los scripts de AWK para tareas como filtrar información, realizar cálculos y generar informes personalizados a partir de grandes cantidades de datos.
-
-Además, profundizaremos en los conceptos básicos de AWK, cómo funciona y qué lo hace tan útil en entornos como Unix o Linux. El objetivo es comprender cómo AWK, con su potente capacidad de procesamiento de texto, puede ser una herramienta clave para simplificar y agilizar el manejo de datos, mejorando la eficiencia y productividad en tareas que, de otra forma, serían mucho más laboriosas.
+En esta práctica, se desarrolló un script en Bash con el objetivo de automatizar tareas comunes, como listar usuarios y grupos, revisar las terminales activas y obtener información detallada sobre los usuarios en un sistema Linux. Además, se exploraron métodos para transferir archivos entre sistemas operativos, utilizando scp y WinSCP para mover archivos entre un servidor CentOS y una máquina con Windows. También se emplearon comandos como AWK para filtrar y organizar datos de archivos CSV, generando reportes específicos sobre los eventos y usuarios. Esta experiencia no solo permitió optimizar tareas diarias, sino que también profundizó en técnicas esenciales para mejorar la administración y eficiencia del sistema. En resumen, la práctica mostró cómo la automatización puede simplificar y agilizar el trabajo en entornos de administración de servidores.
 
 # Objetivos
 
@@ -240,18 +231,13 @@ awk -F ',' '{print $2}' "$archivo" | sort | uniq | nl`
 En el panel del servidor, buscamos el directorio donde se encuentra el archivo JORGE_FRANCISCO_SARMIENTO_MOLINA-11_01_2025.csv que queremos transferir y lo seleccionamos. En el panel del cliente Windows, seleccionamos el directorio de destino donde deseamos guardar el archivo. Luego, arrastramos y soltamos el archivo desde el servidor CentOS al directorio de Windows. Una vez completada la transferencia, abrimos el archivo en Windows para asegurarnos de que se haya transferido correctamente y que contenga la información esperada, como los datos generados por el script. Esto confirma que la transferencia del archivo fue exitosa y que la integridad de los datos se mantiene.
 
 # Conclusión 
-En conclusión, esta práctica nos permitió reforzar nuestros conocimientos en la creación de
-scripts y mejorar nuestra habilidad para consultar información mediante un menú interactivo.
-Funciones como listar usuarios registrados, grupos existentes y terminales disponibles facilitan la
-obtención de información más detallada sobre usuarios y grupos.
+En conclusión, esta práctica nos mostró cómo la automatización puede hacer más eficientes las tareas cotidianas en la administración de sistemas. A través del desarrollo de un script en Bash y el uso de herramientas como scp, WinSCP y AWK, aprendimos a gestionar usuarios, grupos y transferir archivos entre servidores de manera más ágil. Este ejercicio no solo simplificó procesos, sino que también nos dio una comprensión más profunda de cómo trabajar con servidores y archivos en diferentes plataformas.
 
 # Recomendaciones 
 * Cree este tipo de scripts para obtener información más detallada sobre usuarios o grupos, lo
 cual facilita la administración del sistema.
-* Aprender a crear scripts para acceder a información importante más rápido, mejorando la
-eficiencia en tareas de gestión y mantenimiento.
-* Seguir practicando la validación de entradas en los scripts para garantizar que siempre se
-manejen errores correctamente y se obtenga la información precisa.
+* Explicar el uso de cada herramienta, sería útil describir de manera sencilla qué hace cada herramienta, como el menú de scripts, AWK y WinSCP.
+* Incluir ejemplos concretos sobre cómo usar AWK para filtrar datos o cómo funciona el menú de scripts, hará que sea más fácil comprender cómo se aplican estas herramientas en situaciones reales.
 
 # Referencias 
 [1] Trescomatres, Crear menú en Bash Script, sep. de 2024. dirección: https://blog.trescomatres.
