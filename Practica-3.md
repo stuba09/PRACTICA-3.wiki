@@ -242,4 +242,5 @@ cual facilita la administración del sistema.
 # Referencias 
 [1] Trescomatres, Crear menú en Bash Script, sep. de 2024. dirección: https://blog.trescomatres.
 com/2022/08/crear-menu-en-bash-script/. 
+
 [2] G. B y G. B, «Cómo usar el comando SCP para transferir archivos», Tutoriales Hostinger, 15 de mayo de 2024. https://www.hostinger.es/tutoriales/comando-scp
